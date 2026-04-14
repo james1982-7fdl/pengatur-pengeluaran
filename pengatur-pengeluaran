@@ -1,0 +1,116 @@
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+int main() {
+    vector<int> daftarPengeluaran; 
+    vector<int> daftarBudget;
+    vector<string> daftarKategori;
+    char pilihan;
+    string kategori;
+
+    do {
+        cout << "===== MENU UTAMA ====="<<endl;
+        cout <<"1. Budget Pengeluaran Bulanan"<<endl;
+        cout <<"2. Tambah Pengeluaran"<<endl;
+        cout <<"3. Laporan Pengeluaran"<<endl;
+        cout <<"4. Hitung Total Pengeluaran"<<endl;
+        cout <<"5. Tampilkan Sisa Budget"<<endl;
+        cout <<"6. Hapus Laporan Pengeluaran"<<endl;
+        cout << "7. Keluar\n";
+        cout << "Pilihan Anda : ";
+        cin >> pilihan;
+
+        switch (pilihan) {
+            case '1': {
+            int budget;
+            cout << "Masukkan budget pengeluaran bulanan: ";
+            cin >> budget;
+            daftarBudget.push_back(budget);
+            cout << "Budget berhasil disimpan!\n";
+            break; // kembali ke menu utama
+        }
+
+        case '2': {
+            int nominal;
+            cout << "Masukkan nominal pengeluaran: ";
+            cin >> nominal;
+            cout<<"Apa kategori pengeluaranmu?:";
+            cin>>kategori;
+            daftarPengeluaran.push_back(nominal);
+            daftarKategori.push_back(kategori);
+            cout << "Pengeluaran berhasil disimpan!\n";
+            break; 
+        }
+
+        case '3':
+        case '4':
+        case '5': {
+            cout << "===== LAPORAN PENGELUARAN ====="<<endl;
+            
+            // Menampilkan Daftar Pengeluaran
+            cout << "\n-- Daftar Pengeluaran --"<<endl;
+            if (daftarPengeluaran.empty()) {
+                cout << "Belum ada pengeluaran.\n";
+            } else {
+                for (int i = 0; i < daftarPengeluaran.size(); i++) {
+                    cout << i + 1 << ". Rp " << daftarPengeluaran[i] << endl;
+                    cout<<"   kategori: " << daftarKategori[i]<<endl;
+                } 
+            }
+            
+            // Menampilkan Total Pengeluaran
+            cout << "\n-- Total Pengeluaran --"<<endl;
+            int total = 0;
+            for (int nilai : daftarPengeluaran) {
+                total += nilai;
+            }
+            cout << "Total: Rp " << total << endl;
+            
+            // Menampilkan Sisa Budget
+            cout << "\n-- Sisa Budget --"<<endl;
+            if (daftarBudget.empty()) {
+                cout << "Anda belum mengatur budget pengeluaran bulanan.\n";
+            } else {
+                int totalPengeluaran = 0;
+                for (int nilai : daftarPengeluaran) {
+                    totalPengeluaran += nilai;
+                }
+                int sisaBudget = daftarBudget.back() - totalPengeluaran;
+                cout << "Sisa Budget: Rp " << sisaBudget << endl;
+                if (sisaBudget < 0) {
+                    cout << "⚠ Anda telah melebihi budget pengeluaran bulanan ⚠"<<endl;
+                }
+            }
+            break; 
+        }   
+
+        case '6': {
+            int index;
+            cout << "Masukkan nomor pengeluaran yang ingin dihapus: ";
+            cin >> index;
+            if (index < 1 || index > daftarPengeluaran.size()) {
+                cout << "Nomor pengeluaran tidak valid.\n";
+            } else {
+                daftarPengeluaran.erase(daftarPengeluaran.begin() + index - 1);
+                daftarKategori.erase(daftarKategori.begin() + index - 1);
+                cout << "Pengeluaran berhasil dihapus.\n";
+            }
+            break; 
+        }
+
+        case '7':
+            cout << "Keluar dari program.\n";
+            cout<<"Terima kasih telah menggunakan aplikasi kami 🙏\n";
+            break;
+
+        default:
+            cout << "Pilihan tidak valid!\n";
+        }
+
+    } while (pilihan != '7');
+
+    return 0;
+}
